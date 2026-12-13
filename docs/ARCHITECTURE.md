@@ -9,7 +9,7 @@ Dokumen ini menjelaskan pembagian folder, aliran data, dan keputusan teknis utam
 | UI | React 19 (JSX) |
 | Build | Vite 8 |
 | Animasi | Framer Motion + CSS keyframes |
-| 3D | Three.js (custom scene, tanpa react-three-fiber) |
+| Atmosfer | Gradient, veil, dan noise CSS (tanpa WebGL) |
 | Smooth scroll | Lenis |
 | Styling | CSS modular (design system di `base.css`, lapisan baru di `app.css`) |
 | SEO | Meta statis + JSON-LD generator + robots/sitemap/manifest |
@@ -22,7 +22,7 @@ src/
 │   ├── layout/      Header, MobileMenu, Footer, Preloader, ScrollProgress, WhatsAppFloat
 │   ├── sections/    Hero, Marquee, Story, MenuSection, Process, Gallery, Testimonials, Visit, Agency
 │   ├── seo/         Seo (runtime metadata + JSON-LD)
-│   ├── three/       CoffeeScene (React) + coffeeSceneFactory (Three.js) + textures
+
 │   └── ui/          Button, Reveal, SectionHead, Eyebrow, Stars, Counter, Toast, Brand, Icons
 ├── config/          site.js — identitas brand, kontak, alamat, jam buka, SEO default
 ├── data/            content.js — menu, galeri, testimoni, proses, statistik
@@ -47,13 +47,10 @@ src/
 - Framer Motion `MotionConfig reducedMotion="user"` + media query CSS menghormati `prefers-reduced-motion`.
 - Lenis hanya aktif jika pengguna tidak meminta reduce motion. Anchor link diarahkan ke `lenis.scrollTo` dengan offset.
 
-## Scene Three.js
+## Atmosfer hero
 
-- `CoffeeScene.jsx` hanya mengelola canvas dan lifecycle React.
-- `coffeeSceneFactory.js` membuat scene imperative: biji kopi melayang, uap, debu, glow, dan parallax pointer/scroll.
-- Library `three` dimuat lazy (`import()`), sehingga bundle awal tetap ringan (±153 kB gzip) dan scene dimuat terpisah (±136 kB gzip).
-- Scene berhenti saat tab tersembunyi atau canvas keluar viewport (`IntersectionObserver`), dan semua geometry/material/texture di-dispose saat unmount.
-- Jika WebGL gagal, hero tetap tampil karena error ditangkap dan hanya di-log.
+- Hero memakai gradient gelap, veil, dan noise SVG halus dari CSS — tanpa canvas WebGL atau partikel bulat.
+- Tidak ada dependensi 3D, sehingga bundle lebih ringan dan tidak ada beban render tambahan.
 
 ## Aksesibilitas
 
@@ -64,7 +61,6 @@ src/
 
 ## Performa
 
-- Three.js di-split ke chunk terpisah.
 - `loading="lazy"` untuk gambar di bawah fold, `fetchpriority="high"` untuk gambar hero.
 - CSS tunggal (tanpa CSS-in-JS) agar tidak ada biaya runtime styling.
 - Animasi hanya memakai `transform`/`opacity`/`filter` yang ramah compositor.

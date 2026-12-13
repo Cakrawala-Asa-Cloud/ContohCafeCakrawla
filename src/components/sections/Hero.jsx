@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { site } from "@/config/site";
 import { EASE_OUT } from "@/lib/constants";
 import { useOpenStatus } from "@/hooks/useOpenStatus";
-import { CoffeeScene } from "@/components/three/CoffeeScene";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
@@ -22,13 +21,12 @@ const fadeUp = {
   }),
 };
 
-/** Hero gelap dengan scene Three.js, judul mask-reveal, dan cascade foto. */
+/** Hero gelap dengan judul mask-reveal dan cascade foto. */
 export function Hero() {
   const openStatus = useOpenStatus();
 
   return (
     <section className="hero" id="top">
-      <CoffeeScene />
       <div className="hero-veil" aria-hidden="true" />
       <div className="hero-noise" aria-hidden="true" />
 

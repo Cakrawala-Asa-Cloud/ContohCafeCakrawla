@@ -43,16 +43,6 @@
   opacity: 1;
 }
 
-.coffee-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.98;
-}
-
 .hero-veil {
   position: absolute;
   inset: 0;
@@ -614,10 +604,6 @@
       linear-gradient(0deg, #140c07 0%, rgba(20, 12, 7, 0.15) 55%, transparent 75%);
   }
 
-  .coffee-canvas {
-    opacity: 0.8;
-  }
-
   .preloader-name {
     font-size: 1.7rem;
   }
@@ -694,10 +680,6 @@
    --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .coffee-canvas {
-    opacity: 1;
-  }
-
   .preloader-line::after {
     animation: none;
     transform: scaleX(1);

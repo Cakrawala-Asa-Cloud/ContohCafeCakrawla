@@ -1,13 +1,12 @@
 # Kopi Cakrawala — Specialty Coffee Experience
 
-Website demo coffee shop premium untuk portofolio **Cakrawala Asa**. Dibangun ulang dari halaman statis menjadi aplikasi **React + Vite** dengan **Three.js** untuk scene biji kopi melayang, **Framer Motion** untuk animasi, dan **Lenis** untuk smooth scroll.
+Website demo coffee shop premium untuk portofolio **Cakrawala Asa**. Dibangun ulang dari halaman statis menjadi aplikasi **React + Vite** dengan **Framer Motion** untuk animasi dan **Lenis** untuk smooth scroll.
 
 Live demo: **https://www.cakrawalaasa.cloud/cafe**
 
 ## Stack
 
 - **React 19** + **Vite 8**
-- **Three.js** — hero 3D: biji kopi, uap, debu, glow, parallax
 - **Framer Motion** — reveal, stagger, page intro, toast, lightbox
 - **Lenis** — smooth scrolling (menghormati reduce motion)
 - **CSS design system** — token warna, tipografi, grid, komponen
@@ -50,7 +49,6 @@ npm run qa:interactions  # tes menu mobile, tab menu, lightbox, form reservasi
 │   │   ├── layout/            # Header, MobileMenu, Footer, Preloader, ScrollProgress, WA float
 │   │   ├── sections/          # Hero, Marquee, Story, Menu, Process, Gallery, Testimonials, Visit, Agency
 │   │   ├── seo/               # Seo: metadata & JSON-LD runtime
-│   │   ├── three/             # CoffeeScene + factory scene + texture generator
 │   │   └── ui/                # Button, Reveal, SectionHead, Eyebrow, Stars, Counter, Toast, Brand, Icons
 │   ├── config/site.js         # Brand, kontak, alamat, jam buka, SEO default
 │   ├── data/content.js        # Menu, galeri, testimoni, proses, statistik
@@ -69,7 +67,7 @@ Penjelasan lengkap: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) dan [`docs/SE
 
 ## Fitur
 
-- **Hero 3D interaktif** — biji kopi melayang, uap, glow caramel, parallax pointer & scroll. Scene di-pause saat tidak terlihat dan dibersihkan saat unmount.
+- **Hero sinematik** — gradient gelap, veil, dan noise halus dengan animasi judul mask-reveal.
 - **Animasi Framer Motion** — judul mask-reveal, cascade foto, scroll reveal, counter statistik, toast, lightbox.
 - **Menu interaktif 4 kategori** — tab aksesibel (arrow/Home/End), hover/focus item mengganti foto panel, crossfade gambar, panel sticky di desktop.
 - **Galeri + lightbox** — masonry responsif, navigasi keyboard, fokus manajemen.
@@ -86,7 +84,7 @@ Penjelasan lengkap: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) dan [`docs/SE
 - **Warna & tipografi** → variabel CSS di awal `src/styles/base.css`.
 - **Komponen baru / override visual** → `src/styles/app.css`.
 - **Nomor WhatsApp** → `src/config/site.js` (`contact.whatsapp`).
-- **Scene 3D** → `src/components/three/coffeeSceneFactory.js` (jumlah biji, kecepatan, warna cahaya).
+- **Atmosfer hero** → kelas `.hero`, `.hero-veil`, dan `.hero-noise` di `src/styles/app.css`.
 - **Meta statis, sitemap, robots** → `index.html`, `public/`.
 
 ## Deploy
