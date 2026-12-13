@@ -33,7 +33,7 @@ export function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={0.05}>
-            <Eyebrow dot>Specialty coffee · Sejak {site.since}</Eyebrow>
+            <Eyebrow>Specialty coffee · Sejak {site.since}</Eyebrow>
           </motion.div>
 
           <h1 className="hero-title" aria-label="Kopi jujur untuk pagi yang pelan.">
@@ -145,10 +145,7 @@ export function Hero() {
       </div>
 
       <div className="container hero-bottom">
-        <span className="scroll-cue">
-          <span className="scroll-dot" aria-hidden="true" />
-          Gulir untuk menjelajah
-        </span>
+        <span className="scroll-cue">Gulir untuk menjelajah</span>
         <span className="hero-note">Biji lokal · Seduhan manual · Pastry harian</span>
       </div>
     </section>

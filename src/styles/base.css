@@ -2122,18 +2122,21 @@ body.menu-open .nav-shell {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--caramel);
-  color: var(--espresso);
-  transition: transform 0.6s var(--ease);
+  background: #25d366;
+  color: #ffffff;
+  transition:
+    transform 0.6s var(--ease),
+    background-color 0.4s var(--ease);
 }
 
 .wa-float:hover .wa-float-icon {
-  transform: rotate(-8deg) scale(1.04);
+  background: #1ebe5d;
+  transform: scale(1.05);
 }
 
 .wa-float-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 21px;
+  height: 21px;
 }
 
 .toast {
@@ -2618,6 +2621,11 @@ body.menu-open .nav-shell {
   .wa-float-icon {
     width: 46px;
     height: 46px;
+  }
+
+  .wa-float-icon svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
