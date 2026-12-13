@@ -1,8 +1,8 @@
 import * as THREE from "three";
-import { createBeanTexture, createRadialTexture } from "./textures";
+import { createRadialTexture } from "./textures";
 
 /**
- * Scene Three.js hero: biji kopi melayang + uap hangat + glow caramel.
+ * Scene Three.js hero: uap hangat + debu + glow caramel.
  * Dibuat imperative agar mudah di-dispose dan tidak bocor memori.
  */
 export function createCoffeeScene(canvas, { reducedMotion = false } = {}) {
@@ -39,58 +39,9 @@ export function createCoffeeScene(canvas, { reducedMotion = false } = {}) {
   scene.add(ambient, key, rim, warm);
 
   /* ----------------------------- Textures ----------------------------- */
-  const beanTexture = createBeanTexture();
   const steamTexture = createRadialTexture("rgba(255, 238, 214, 0.85)");
   const glowTexture = createRadialTexture("rgba(216, 150, 84, 0.55)");
   const dustTexture = createRadialTexture("rgba(255, 214, 160, 0.8)");
-
-  /* ------------------------------ Beans ------------------------------- */
-  const beanGeometry = new THREE.SphereGeometry(0.5, 30, 22);
-  beanGeometry.scale(1, 1.3, 0.54);
-
-  const beanMaterial = new THREE.MeshStandardMaterial({
-    map: beanTexture,
-    color: 0xffffff,
-    roughness: 0.48,
-    metalness: 0.14,
-    emissive: 0x2a1409,
-    emissiveIntensity: 0.7,
-  });
-
-  const beanCount = isMobile ? 13 : 24;
-  const beans = [];
-
-  for (let i = 0; i < beanCount; i += 1) {
-    const mesh = new THREE.Mesh(beanGeometry, beanMaterial);
-
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    const radius = 3.4 + Math.random() * 4.6;
-
-    const x = Math.cos(theta) * Math.sin(phi) * radius + (isMobile ? 0.6 : 2.4);
-    const y = Math.cos(phi) * radius * 0.82;
-    const z = Math.sin(theta) * Math.sin(phi) * radius * 0.9 - 1.5;
-
-    mesh.position.set(x, y, z);
-    const scale = 0.38 + Math.random() * 0.62;
-    mesh.scale.setScalar(scale);
-    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-
-    mesh.userData = {
-      baseY: y,
-      baseX: x,
-      bobAmp: 0.12 + Math.random() * 0.24,
-      bobSpeed: 0.22 + Math.random() * 0.4,
-      phase: Math.random() * Math.PI * 2,
-      spinX: (Math.random() - 0.5) * 0.22,
-      spinY: (Math.random() - 0.5) * 0.3,
-      spinZ: (Math.random() - 0.5) * 0.16,
-      drift: (Math.random() - 0.5) * 0.12,
-    };
-
-    world.add(mesh);
-    beans.push(mesh);
-  }
 
   /* ------------------------------ Steam ------------------------------- */
   const steamCount = isMobile ? 42 : 88;
@@ -208,15 +159,6 @@ export function createCoffeeScene(canvas, { reducedMotion = false } = {}) {
     world.rotation.x = target.y * 0.05;
     world.position.y = scrollProgress * 1.6;
 
-    beans.forEach((bean) => {
-      const data = bean.userData;
-      bean.position.y = data.baseY + Math.sin(elapsed * data.bobSpeed + data.phase) * data.bobAmp;
-      bean.position.x = data.baseX + Math.cos(elapsed * data.bobSpeed * 0.6 + data.phase) * data.drift;
-      bean.rotation.x += data.spinX * dt;
-      bean.rotation.y += data.spinY * dt;
-      bean.rotation.z += data.spinZ * dt;
-    });
-
     const positions = steamGeometry.attributes.position.array;
     for (let i = 0; i < steamCount; i += 1) {
       const data = steamData[i];
@@ -290,14 +232,11 @@ export function createCoffeeScene(canvas, { reducedMotion = false } = {}) {
     observer.disconnect();
     scene.userData.io?.disconnect();
 
-    beanGeometry.dispose();
-    beanMaterial.dispose();
     steamGeometry.dispose();
     steamMaterial.dispose();
     dustGeometry.dispose();
     dustMaterial.dispose();
     glowMaterial.dispose();
-    beanTexture.dispose();
     steamTexture.dispose();
     dustTexture.dispose();
     glowTexture.dispose();

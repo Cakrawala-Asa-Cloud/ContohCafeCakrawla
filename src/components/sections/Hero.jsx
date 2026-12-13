@@ -6,7 +6,6 @@ import { CoffeeScene } from "@/components/three/CoffeeScene";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
-import { BrandMark } from "@/components/ui/Brand";
 
 const titleLines = [
   { text: "Kopi jujur" },
@@ -134,28 +133,6 @@ export function Hero() {
               />
             </div>
           </motion.figure>
-
-          <motion.div
-            className="orbit"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.7, ease: EASE_OUT }}
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 160 160" className="orbit-text">
-              <defs>
-                <path id="orbitPath" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0" />
-              </defs>
-              <text>
-                <textPath href="#orbitPath" startOffset="0%">
-                  FRESHLY ROASTED · SINCE {site.since} · KOPI CAKRAWALA ·
-                </textPath>
-              </text>
-            </svg>
-            <span className="orbit-center">
-              <BrandMark className="orbit-mark" />
-            </span>
-          </motion.div>
 
           <motion.div
             className="hero-rating"

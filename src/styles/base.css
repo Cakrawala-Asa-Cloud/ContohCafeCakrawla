@@ -668,18 +668,6 @@ body.menu-open .nav-shell {
     var(--cream);
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  top: -18vw;
-  right: -16vw;
-  width: 48vw;
-  height: 48vw;
-  border: 1px solid rgba(30, 20, 13, 0.06);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
 .hero-grid {
   display: grid;
   grid-template-columns: 1.02fr 0.98fr;
@@ -870,50 +858,6 @@ body.menu-open .nav-shell {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.orbit {
-  position: absolute;
-  top: 5%;
-  left: 0;
-  z-index: 4;
-  display: grid;
-  place-items: center;
-  width: clamp(108px, 11vw, 142px);
-  aspect-ratio: 1;
-  color: var(--coffee);
-}
-
-.orbit-text {
-  width: 100%;
-  height: 100%;
-  animation: spin 24s linear infinite;
-}
-
-.orbit-text text {
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  fill: currentColor;
-}
-
-.orbit-center {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--cream-soft);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  box-shadow: 0 8px 24px -12px rgba(30, 20, 13, 0.4);
-}
-
-.orbit-center svg {
-  width: 24px;
-  height: 24px;
 }
 
 .hero-rating {
@@ -2572,25 +2516,6 @@ body.menu-open .nav-shell {
 
   .hero-sub {
     width: 47%;
-  }
-
-  .orbit {
-    width: 96px;
-    top: 3%;
-  }
-
-  .orbit-center {
-    width: 38px;
-    height: 38px;
-  }
-
-  .orbit-center svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .orbit-text text {
-    font-size: 10px;
   }
 
   .hero-rating {
