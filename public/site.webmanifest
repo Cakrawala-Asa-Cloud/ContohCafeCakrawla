@@ -1,0 +1,22 @@
+{
+  "name": "Kopi Cakrawala — Specialty Coffee Tasikmalaya",
+  "short_name": "Kopi Cakrawala",
+  "description": "Specialty coffee, manual brew, dan house pastry di Cihideung, Tasikmalaya.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1e140d",
+  "theme_color": "#1e140d",
+  "categories": ["food", "drink", "lifestyle"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

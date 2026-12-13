@@ -1,0 +1,8 @@
+# Kopi Cakrawala — demo website oleh Cakrawala Asa
+# https://www.cakrawalaasa.cloud/cafe
+
+User-agent: *
+Allow: /
+Disallow: /legacy/
+
+Sitemap: https://www.cakrawalaasa.cloud/cafe/sitemap.xml
